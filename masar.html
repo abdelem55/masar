@@ -1,0 +1,3493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسار - منصة التطوير</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #16213e;
+  --bg-card: #1e1e36;
+  --bg-card-hover: #252545;
+  --bg-sidebar: #12122a;
+  --accent-primary: #7c3aed;
+  --accent-secondary: #a855f7;
+  --accent-gradient: linear-gradient(135deg, #7c3aed, #a855f7);
+  --accent-blue: #3b82f6;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+  --accent-orange: #f59e0b;
+  --accent-pink: #ec4899;
+  --accent-cyan: #06b6d4;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: #2d2d50;
+  --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-full: 50px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-width: 280px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-sidebar);
+  border-left: 1px solid var(--border-color);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+  font-size: 2em;
+  font-weight: 900;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.sidebar-logo i { -webkit-text-fill-color: #a855f7; margin-left: 8px; }
+
+.sidebar-subtitle { color: var(--text-muted); font-size: 0.8em; }
+
+.sidebar-nav { padding: 16px 12px; flex: 1; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+  font-size: 0.95em;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: var(--accent-gradient);
+  opacity: 0.1;
+  transition: var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.nav-item:hover { color: var(--text-primary); }
+.nav-item:hover::before { width: 100%; }
+
+.nav-item.active {
+  color: var(--text-primary);
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.nav-item.active::before { width: 4px; opacity: 1; border-radius: 0; }
+
+.nav-item i { font-size: 1.15em; width: 24px; text-align: center; }
+
+.nav-badge {
+  margin-right: auto;
+  background: var(--accent-primary);
+  color: white;
+  font-size: 0.7em;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
+.user-name { font-weight: 700; font-size: 0.9em; }
+.user-level { color: var(--accent-secondary); font-size: 0.75em; }
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  margin-right: var(--sidebar-width);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+.page { display: none; animation: fadeIn 0.4s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-title {
+  font-size: 1.9em;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.page-title i { margin-left: 10px; }
+
+.page-desc { color: var(--text-secondary); font-size: 0.95em; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 1.15em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title i { color: var(--accent-secondary); }
+
+/* ===== GRID LAYOUTS ===== */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* ===== STATS CARDS ===== */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4em;
+  flex-shrink: 0;
+}
+
+.stat-icon.purple { background: rgba(124,58,237,0.15); color: #a855f7; }
+.stat-icon.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+.stat-icon.green { background: rgba(16,185,129,0.15); color: #10b981; }
+.stat-icon.orange { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.stat-icon.red { background: rgba(239,68,68,0.15); color: #ef4444; }
+.stat-icon.pink { background: rgba(236,72,153,0.15); color: #ec4899; }
+.stat-icon.cyan { background: rgba(6,182,212,0.15); color: #06b6d4; }
+
+.stat-value { font-size: 1.8em; font-weight: 800; line-height: 1; }
+.stat-label { color: var(--text-secondary); font-size: 0.85em; margin-top: 4px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.9em;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(124,58,237,0.15);
+  color: var(--accent-secondary);
+  border: 1px solid rgba(124,58,237,0.3);
+}
+
+.btn-secondary:hover {
+  background: rgba(124,58,237,0.25);
+}
+
+.btn-danger {
+  background: rgba(239,68,68,0.15);
+  color: var(--accent-red);
+}
+
+.btn-danger:hover { background: rgba(239,68,68,0.25); }
+
+.btn-sm { padding: 6px 14px; font-size: 0.8em; }
+.btn-block { width: 100%; justify-content: center; }
+
+/* ===== INPUTS ===== */
+.input-group { margin-bottom: 16px; }
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.9em;
+}
+
+.input, select, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95em;
+  transition: var(--transition);
+  outline: none;
+}
+
+.input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 32px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-title { font-size: 1.3em; font-weight: 800; }
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+  transition: var(--transition);
+}
+
+.modal-close:hover { background: rgba(239,68,68,0.2); color: var(--accent-red); }
+
+/* ===== DASHBOARD ===== */
+.welcome-banner {
+  background: var(--accent-gradient);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10%, 10%); }
+}
+
+.welcome-text h2 { font-size: 1.6em; font-weight: 800; margin-bottom: 6px; }
+.welcome-text p { opacity: 0.85; font-size: 1em; }
+
+.welcome-banner .streak-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  background: rgba(255,255,255,0.15);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  font-weight: 700;
+}
+
+.daily-quote {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+}
+
+.daily-quote .quote-icon {
+  font-size: 2em;
+  color: var(--accent-secondary);
+  opacity: 0.3;
+  margin-bottom: 10px;
+}
+
+.daily-quote .quote-text {
+  font-size: 1.1em;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.daily-quote .quote-author {
+  margin-top: 10px;
+  color: var(--accent-secondary);
+  font-weight: 700;
+  font-size: 0.9em;
+}
+
+.progress-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+.progress-ring svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring .value {
+  font-size: 2em;
+  font-weight: 900;
+}
+
+.progress-ring .label {
+  font-size: 0.7em;
+  color: var(--text-muted);
+}
+
+/* ===== TASKS ===== */
+.task-input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.task-input-area .input { flex: 1; }
+
+.task-list { list-style: none; }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.task-item:hover {
+  border-color: rgba(124,58,237,0.3);
+  background: var(--bg-card-hover);
+}
+
+.task-item.completed { opacity: 0.5; }
+.task-item.completed .task-text { text-decoration: line-through; }
+
+.task-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0.7em;
+}
+
+.task-check:hover { border-color: var(--accent-green); }
+.task-item.completed .task-check {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: white;
+}
+
+.task-text { flex: 1; font-size: 0.95em; }
+
+.task-priority {
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+.priority-high { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+.priority-medium { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
+.priority-low { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+
+.task-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: var(--transition);
+  font-size: 0.9em;
+}
+
+.task-delete:hover { color: var(--accent-red); background: rgba(239,68,68,0.1); }
+
+.task-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 3em;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.empty-state p { font-size: 1em; }
+
+/* ===== POMODORO ===== */
+.pomodoro-container {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.pomo-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.pomo-tab {
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.pomo-tab.active {
+  background: var(--accent-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+.pomo-timer-display {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 40px;
+}
+
+.pomo-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg-secondary);
+}
+
+.pomo-circle svg {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+}
+
+.pomo-circle svg circle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pomo-time {
+  font-size: 4em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.pomo-label {
+  color: var(--text-muted);
+  font-size: 0.95em;
+  margin-top: 8px;
+}
+
+.pomo-controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.pomo-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3em;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomo-btn-main {
+  width: 80px;
+  height: 80px;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 1.6em;
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.4);
+}
+
+.pomo-btn-main:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.5);
+}
+
+.pomo-btn-sec {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.pomo-btn-sec:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+
+.pomo-sessions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pomo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border-color);
+  transition: var(--transition);
+}
+
+.pomo-dot.filled { background: var(--accent-green); box-shadow: 0 0 10px rgba(16,185,129,0.4); }
+
+.pomo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.pomo-stat {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  text-align: center;
+}
+
+.pomo-stat-value { font-size: 1.8em; font-weight: 800; color: var(--accent-secondary); }
+.pomo-stat-label { color: var(--text-muted); font-size: 0.8em; margin-top: 4px; }
+
+/* ===== FOCUS / SOUNDS ===== */
+.sounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.sound-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.sound-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow);
+}
+
+.sound-card.active {
+  border-color: var(--accent-green);
+  background: rgba(16,185,129,0.08);
+}
+
+.sound-card.active::after {
+  content: '🔊';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.8em;
+}
+
+.sound-icon { font-size: 2.5em; margin-bottom: 12px; display: block; }
+.sound-name { font-weight: 700; font-size: 0.9em; }
+
+.sound-volume {
+  margin-top: 12px;
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border-color);
+  outline: none;
+}
+
+.sound-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+}
+
+/* ===== BREATHING ===== */
+.breathing-container {
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.breathing-circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-cyan);
+  margin: 40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  position: relative;
+  transition: transform 4s ease-in-out;
+  background: rgba(6,182,212,0.05);
+}
+
+.breathing-circle.inhale {
+  transform: scale(1.3);
+  background: rgba(6,182,212,0.1);
+  box-shadow: 0 0 40px rgba(6,182,212,0.2);
+}
+
+.breathing-circle.exhale {
+  transform: scale(0.8);
+  background: rgba(6,182,212,0.03);
+}
+
+.breathing-circle.hold { transform: scale(1.3); }
+
+/* ===== HABITS ===== */
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  transition: var(--transition);
+}
+
+.habit-item:hover { border-color: rgba(124,58,237,0.3); }
+
+.habit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4em;
+  flex-shrink: 0;
+}
+
+.habit-info { flex: 1; }
+.habit-name { font-weight: 700; font-size: 0.95em; }
+.habit-streak { color: var(--text-muted); font-size: 0.8em; }
+
+.habit-days {
+  display: flex;
+  gap: 6px;
+}
+
+.habit-day {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65em;
+  cursor: pointer;
+  transition: var(--transition);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+}
+
+.habit-day:hover { border-color: var(--accent-green); }
+
+.habit-day.checked {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: white;
+}
+
+.habit-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.habit-delete:hover { color: var(--accent-red); }
+
+.habit-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.habit-progress-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ===== GOALS ===== */
+.goal-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.goal-item:hover { border-color: rgba(124,58,237,0.3); }
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.goal-title-area h3 { font-size: 1.1em; font-weight: 700; margin-bottom: 4px; }
+.goal-title-area .goal-deadline { color: var(--text-muted); font-size: 0.8em; }
+
+.goal-progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.goal-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+.goal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== FLASHCARDS ===== */
+.flashcard-container {
+  max-width: 550px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.flashcard {
+  width: 100%;
+  height: 300px;
+  perspective: 1000px;
+  margin: 30px 0;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid var(--border-color);
+}
+
+.flashcard-front {
+  background: var(--bg-card);
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(168,85,247,0.1));
+  border-color: rgba(124,58,237,0.3);
+  transform: rotateY(180deg);
+}
+
+.flashcard-label {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.flashcard-text {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.flashcard-nav {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}
+
+.flashcard-nav .btn { min-width: 50px; }
+.flashcard-counter { color: var(--text-muted); font-weight: 600; min-width: 80px; }
+
+.fc-deck-list {
+  margin-top: 30px;
+}
+
+.fc-deck-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.fc-deck-item:hover { border-color: var(--accent-primary); }
+
+/* ===== JOURNAL ===== */
+.journal-entry {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+
+.journal-entry:hover { border-color: rgba(124,58,237,0.3); }
+
+.journal-date {
+  color: var(--accent-secondary);
+  font-size: 0.85em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-mood { font-size: 1.3em; }
+
+.journal-content {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.95em;
+}
+
+.journal-gratitude {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(16,185,129,0.08);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(16,185,129,0.15);
+}
+
+.journal-gratitude h4 {
+  color: var(--accent-green);
+  font-size: 0.85em;
+  margin-bottom: 6px;
+}
+
+.journal-gratitude li {
+  color: var(--text-secondary);
+  font-size: 0.85em;
+  margin-right: 16px;
+  line-height: 1.8;
+}
+
+/* ===== STATS PAGE ===== */
+.chart-bar-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 200px;
+  padding: 20px 0;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 40px;
+  border-radius: 6px 6px 0 0;
+  background: var(--accent-gradient);
+  transition: height 0.6s ease;
+  min-height: 4px;
+  position: relative;
+}
+
+.chart-bar-value {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.chart-bar-label {
+  margin-top: 8px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 300px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--border-color);
+  transition: var(--transition);
+}
+
+.heatmap-cell.l1 { background: rgba(124,58,237,0.2); }
+.heatmap-cell.l2 { background: rgba(124,58,237,0.4); }
+.heatmap-cell.l3 { background: rgba(124,58,237,0.6); }
+.heatmap-cell.l4 { background: rgba(124,58,237,0.85); }
+
+/* ===== XP BAR ===== */
+.xp-bar-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.xp-level-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3em;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.xp-info { flex: 1; }
+.xp-level-name { font-weight: 700; margin-bottom: 6px; font-size: 0.95em; }
+
+.xp-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 8px;
+  transition: width 0.6s ease;
+}
+
+.xp-text {
+  font-size: 0.75em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ===== BADGES ===== */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+}
+
+.badge-item {
+  text-align: center;
+  padding: 20px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.badge-item.earned {
+  border-color: rgba(245,158,11,0.3);
+  background: rgba(245,158,11,0.05);
+}
+
+.badge-item.locked { opacity: 0.4; filter: grayscale(1); }
+
+.badge-icon { font-size: 2em; margin-bottom: 8px; }
+.badge-name { font-size: 0.75em; font-weight: 700; }
+
+/* ===== MOBILE TOGGLE ===== */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  font-size: 1.2em;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+
+/* ===== SELECT PRIORITY ===== */
+.priority-select {
+  min-width: 100px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .mobile-toggle { display: flex; }
+  .sidebar {
+    transform: translateX(100%);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-right: 0; padding: 20px; padding-top: 70px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .task-input-area { flex-direction: column; }
+  .pomo-stats-grid { grid-template-columns: 1fr; }
+  .habit-days { flex-wrap: wrap; }
+  .sounds-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-bar-container { gap: 6px; }
+}
+
+/* ===== NOTIFICATIONS ===== */
+.notification {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  padding: 16px 24px;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-weight: 700;
+  z-index: 3000;
+  animation: slideInNotif 0.4s ease, slideOutNotif 0.4s ease 2.6s forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+  box-shadow: var(--shadow-lg);
+}
+
+.notification.success { background: var(--accent-green); }
+.notification.info { background: var(--accent-blue); }
+.notification.warning { background: var(--accent-orange); }
+.notification.xp { background: var(--accent-primary); }
+
+@keyframes slideInNotif {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideOutNotif {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100px); opacity: 0; }
+}
+
+/* ===== EISENHOWER MATRIX ===== */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.matrix-cell {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 150px;
+}
+
+.matrix-cell h4 {
+  font-size: 0.85em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.matrix-cell.q1 h4 { color: var(--accent-red); }
+.matrix-cell.q2 h4 { color: var(--accent-blue); }
+.matrix-cell.q3 h4 { color: var(--accent-orange); }
+.matrix-cell.q4 h4 { color: var(--text-muted); }
+
+.matrix-task {
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 0.85em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== NOTES / CORNELL ===== */
+.cornell-note {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 400px;
+}
+
+.cornell-cue {
+  background: rgba(124,58,237,0.08);
+  border-left: 1px solid var(--border-color);
+  padding: 16px;
+}
+
+.cornell-notes {
+  padding: 16px;
+}
+
+.cornell-summary {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border-color);
+  padding: 16px;
+  background: rgba(16,185,129,0.05);
+}
+
+.cornell-cue textarea,
+.cornell-notes textarea,
+.cornell-summary textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  resize: none;
+  outline: none;
+}
+
+.cornell-label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* ===== WATER TRACKER ===== */
+.water-glasses {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.water-glass {
+  width: 44px;
+  height: 56px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px 4px 10px 10px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  position: relative;
+}
+
+.water-glass.filled {
+  border-color: var(--accent-cyan);
+}
+
+.water-glass.filled::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: rgba(6,182,212,0.3);
+  animation: fillWater 0.3s ease;
+}
+
+@keyframes fillWater {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.7em;
+  border-radius: 6px;
+  white-space: nowrap;
+  border: 1px solid var(--border-color);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.section-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.section-tab {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  font-size: 0.85em;
+  transition: var(--transition);
+}
+
+.section-tab.active {
+  background: var(--accent-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+.section-tab:hover:not(.active) {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Reading tracker */
+.book-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.book-cover {
+  width: 50px;
+  height: 70px;
+  background: var(--accent-gradient);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3em;
+  flex-shrink: 0;
+}
+
+.book-info { flex: 1; }
+.book-title { font-weight: 700; font-size: 0.95em; }
+.book-author { color: var(--text-muted); font-size: 0.8em; }
+
+.sleep-display {
+  font-size: 4em;
+  font-weight: 900;
+  text-align: center;
+  color: var(--accent-cyan);
+  margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="mobile-toggle" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo"><i class="fas fa-rocket"></i> مسار</div>
+    <div class="sidebar-subtitle">منصة التطوير الذاتي المتكاملة</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="navigateTo('dashboard', this)">
+      <i class="fas fa-home"></i> <span>الرئيسية</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('tasks', this)">
+      <i class="fas fa-check-circle"></i> <span>المهام</span>
+      <span class="nav-badge" id="taskBadge">0</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('pomodoro', this)">
+      <i class="fas fa-clock"></i> <span>إدارة الوقت</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('focus', this)">
+      <i class="fas fa-bullseye"></i> <span>التركيز</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('study', this)">
+      <i class="fas fa-book-open"></i> <span>أدوات الدراسة</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('habits', this)">
+      <i class="fas fa-sync-alt"></i> <span>العادات</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('goals', this)">
+      <i class="fas fa-flag"></i> <span>الأهداف</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('journal', this)">
+      <i class="fas fa-book"></i> <span>المذكرة</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('stats', this)">
+      <i class="fas fa-chart-bar"></i> <span>الإحصائيات</span>
+    </div>
+    <div class="nav-item" onclick="navigateTo('health', this)">
+      <i class="fas fa-heart"></i> <span>الصحة</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="userAvatar">م</div>
+      <div>
+        <div class="user-name" id="userName">مستخدم</div>
+        <div class="user-level" id="userLevelLabel">🌱 مبتدئ</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- XP Bar -->
+  <div class="xp-bar-container">
+    <div class="xp-level-badge" id="xpLevelBadge">1</div>
+    <div class="xp-info">
+      <div class="xp-level-name" id="xpLevelName">🌱 مبتدئ - المستوى 1</div>
+      <div class="xp-bar"><div class="xp-bar-fill" id="xpBarFill" style="width:0%"></div></div>
+      <div class="xp-text"><span id="xpCurrent">0</span> / <span id="xpNeeded">100</span> نقطة خبرة</div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <div class="page active" id="page-dashboard">
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2>👋 مرحباً بك في مسار!</h2>
+        <p>يوم جديد مليء بالفرص - حقق أهدافك خطوة بخطوة</p>
+        <div class="streak-info">
+          <i class="fas fa-fire"></i>
+          <span id="streakCount">0</span> أيام متتالية 🔥
+        </div>
+      </div>
+    </div>
+
+    <div class="daily-quote">
+      <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+      <div class="quote-text" id="quoteText">"النجاح ليس نهائياً، والفشل ليس قاتلاً، الشجاعة للاستمرار هي ما يهم"</div>
+      <div class="quote-author" id="quoteAuthor">— ونستون تشرشل</div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:28px">
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-tasks"></i></div>
+        <div>
+          <div class="stat-value" id="dashTasksDone">0</div>
+          <div class="stat-label">مهام مكتملة اليوم</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="stat-value" id="dashFocusTime">0</div>
+          <div class="stat-label">دقائق تركيز</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-check-double"></i></div>
+        <div>
+          <div class="stat-value" id="dashHabits">0%</div>
+          <div class="stat-label">نسبة العادات</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-star"></i></div>
+        <div>
+          <div class="stat-value" id="dashXP">0</div>
+          <div class="stat-label">نقاط XP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-list"></i> مهام اليوم</div>
+          <button class="btn btn-sm btn-secondary" onclick="navigateTo('tasks', document.querySelectorAll('.nav-item')[1])">عرض الكل</button>
+        </div>
+        <div id="dashTasksList">
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>لا توجد مهام لليوم</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-trophy"></i> الإنجازات</div>
+        </div>
+        <div class="badges-grid" id="dashBadges"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TASKS ==================== -->
+  <div class="page" id="page-tasks">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-check-circle"></i> إدارة المهام</div>
+      <div class="page-desc">نظّم مهامك وحقق أهدافك اليومية</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="task-input-area">
+        <input type="text" class="input" id="taskInput" placeholder="✍️ أضف مهمة جديدة..." onkeypress="if(event.key==='Enter')addTask()">
+        <select class="priority-select" id="taskPriority">
+          <option value="low">🟢 عادي</option>
+          <option value="medium">🟡 متوسط</option>
+          <option value="high">🔴 عاجل</option>
+        </select>
+        <button class="btn btn-primary" onclick="addTask()"><i class="fas fa-plus"></i> إضافة</button>
+      </div>
+
+      <div class="task-filters">
+        <button class="filter-btn active" onclick="filterTasks('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterTasks('active', this)">نشطة</button>
+        <button class="filter-btn" onclick="filterTasks('completed', this)">مكتملة</button>
+        <button class="filter-btn" onclick="filterTasks('high', this)">🔴 عاجل</button>
+        <button class="filter-btn" onclick="filterTasks('medium', this)">🟡 متوسط</button>
+        <button class="filter-btn" onclick="filterTasks('low', this)">🟢 عادي</button>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <!-- Eisenhower Matrix -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-th-large"></i> المصفوفة</div>
+      </div>
+      <div class="matrix-grid" id="eisenhowerMatrix">
+        <div class="matrix-cell q1">
+          <h4><i class="fas fa-exclamation-circle"></i> عاجل + مهم (افعل الآن)</h4>
+          <div id="matrixQ1"></div>
+        </div>
+        <div class="matrix-cell q2">
+          <h4><i class="fas fa-calendar-alt"></i> مهم + غير عاجل (جدولها)</h4>
+          <div id="matrixQ2"></div>
+        </div>
+        <div class="matrix-cell q3">
+          <h4><i class="fas fa-user-friends"></i> عاجل + غير مهم (فوّضها)</h4>
+          <div id="matrixQ3"></div>
+        </div>
+        <div class="matrix-cell q4">
+          <h4><i class="fas fa-trash-alt"></i> غير عاجل + غير مهم (احذفها)</h4>
+          <div id="matrixQ4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POMODORO ==================== -->
+  <div class="page" id="page-pomodoro">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-clock"></i> إدارة الوقت - بومودورو</div>
+      <div class="page-desc">تقنية البومودورو لزيادة الإنتاجية والتركيز</div>
+    </div>
+
+    <div class="card">
+      <div class="pomodoro-container">
+        <div class="pomo-tabs">
+          <button class="pomo-tab active" onclick="setPomoMode('work', this)">🎯 تركيز</button>
+          <button class="pomo-tab" onclick="setPomoMode('short', this)">☕ راحة قصيرة</button>
+          <button class="pomo-tab" onclick="setPomoMode('long', this)">🌴 راحة طويلة</button>
+        </div>
+
+        <div class="pomo-timer-display">
+          <div class="pomo-circle">
+            <svg viewBox="0 0 288 288">
+              <circle cx="144" cy="144" r="140" stroke="var(--border-color)" />
+              <circle id="pomoProgress" cx="144" cy="144" r="140" stroke="url(#pomoGrad)" stroke-dasharray="879.6" stroke-dashoffset="0" />
+              <defs>
+                <linearGradient id="pomoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#7c3aed"/>
+                  <stop offset="100%" style="stop-color:#a855f7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="pomo-time" id="pomoTime">50:00</div>
+            <div class="pomo-label" id="pomoLabel">وقت التركيز</div>
+          </div>
+        </div>
+
+        <div class="pomo-controls">
+          <button class="pomo-btn pomo-btn-sec" onclick="resetPomo()"><i class="fas fa-redo"></i></button>
+          <button class="pomo-btn pomo-btn-main" id="pomoPlayBtn" onclick="togglePomo()"><i class="fas fa-play"></i></button>
+          <button class="pomo-btn pomo-btn-sec" onclick="skipPomo()"><i class="fas fa-forward"></i></button>
+        </div>
+
+        <div class="pomo-sessions">
+          <div class="pomo-dot" id="pomoDot0"></div>
+          <div class="pomo-dot" id="pomoDot1"></div>
+          <div class="pomo-dot" id="pomoDot2"></div>
+          <div class="pomo-dot" id="pomoDot3"></div>
+        </div>
+
+        <div class="pomo-stats-grid">
+          <div class="pomo-stat">
+            <div class="pomo-stat-value" id="pomoTodaySessions">0</div>
+            <div class="pomo-stat-label">جلسات اليوم</div>
+          </div>
+          <div class="pomo-stat">
+            <div class="pomo-stat-value" id="pomoTodayMinutes">0</div>
+            <div class="pomo-stat-label">دقائق التركيز</div>
+          </div>
+          <div class="pomo-stat">
+            <div class="pomo-stat-value" id="pomoTotalSessions">0</div>
+            <div class="pomo-stat-label">إجمالي الجلسات</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOCUS ==================== -->
+  <div class="page" id="page-focus">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-bullseye"></i> أدوات التركيز</div>
+      <div class="page-desc">أدوات تساعدك على التركيز والاسترخاء</div>
+    </div>
+
+    <div class="section-tabs">
+      <button class="section-tab active" onclick="switchFocusTab('sounds', this)">🎵 أصوات التركيز</button>
+      <button class="section-tab" onclick="switchFocusTab('breathing', this)">🫁 تمارين التنفس</button>
+    </div>
+
+    <div class="tab-content active" id="focus-sounds">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-music"></i> أصوات محيطة للتركيز</div>
+          <button class="btn btn-sm btn-danger" onclick="stopAllSounds()"><i class="fas fa-stop"></i> إيقاف الكل</button>
+        </div>
+        <div class="sounds-grid">
+          <div class="sound-card" onclick="toggleSound('rain', this)">
+            <span class="sound-icon">🌧️</span>
+            <div class="sound-name">صوت المطر</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('rain', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('ocean', this)">
+            <span class="sound-icon">🌊</span>
+            <div class="sound-name">أمواج البحر</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('ocean', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('fire', this)">
+            <span class="sound-icon">🔥</span>
+            <div class="sound-name">صوت المدفأة</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('fire', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('forest', this)">
+            <span class="sound-icon">🌲</span>
+            <div class="sound-name">أصوات الغابة</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('forest', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('cafe', this)">
+            <span class="sound-icon">☕</span>
+            <div class="sound-name">أجواء مقهى</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('cafe', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('wind', this)">
+            <span class="sound-icon">💨</span>
+            <div class="sound-name">صوت الرياح</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('wind', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('birds', this)">
+            <span class="sound-icon">🐦</span>
+            <div class="sound-name">أصوات عصافير</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('birds', this.value)">
+          </div>
+          <div class="sound-card" onclick="toggleSound('white', this)">
+            <span class="sound-icon">📻</span>
+            <div class="sound-name">White Noise</div>
+            <input type="range" class="sound-volume" min="0" max="100" value="50" onclick="event.stopPropagation()" oninput="adjustVolume('white', this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="focus-breathing">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-lungs"></i> تمارين التنفس</div>
+        </div>
+
+        <div class="section-tabs" style="justify-content:center;margin-bottom:16px;">
+          <button class="section-tab active" onclick="setBreathingMode('478', this)">4-7-8</button>
+          <button class="section-tab" onclick="setBreathingMode('box', this)">Box Breathing</button>
+          <button class="section-tab" onclick="setBreathingMode('relaxing', this)">استرخاء</button>
+        </div>
+
+        <div class="breathing-container">
+          <p style="color:var(--text-secondary);margin-bottom:10px" id="breathingDesc">شهيق 4 ثوانٍ - حبس 7 ثوانٍ - زفير 8 ثوانٍ</p>
+          <div class="breathing-circle" id="breathingCircle">
+            <span id="breathingText">ابدأ</span>
+          </div>
+          <button class="btn btn-primary" id="breathingBtn" onclick="toggleBreathing()">
+            <i class="fas fa-play"></i> ابدأ التمرين
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDY TOOLS ==================== -->
+  <div class="page" id="page-study">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-book-open"></i> أدوات الدراسة</div>
+      <div class="page-desc">أدوات ذكية لمساعدتك في الدراسة والمراجعة</div>
+    </div>
+
+    <div class="section-tabs">
+      <button class="section-tab active" onclick="switchStudyTab('flashcards', this)">🗂️ البطاقات التعليمية</button>
+      <button class="section-tab" onclick="switchStudyTab('notes', this)">📝 ملاحظات كورنيل</button>
+      <button class="section-tab" onclick="switchStudyTab('reading', this)">📖 متتبع القراءة</button>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="tab-content active" id="study-flashcards">
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-plus-circle"></i> إضافة بطاقة جديدة</div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="input-group">
+            <label>السؤال</label>
+            <input type="text" class="input" id="fcQuestion" placeholder="اكتب السؤال...">
+          </div>
+          <div class="input-group">
+            <label>الجواب</label>
+            <input type="text" class="input" id="fcAnswer" placeholder="اكتب الجواب...">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addFlashcard()"><i class="fas fa-plus"></i> إضافة بطاقة</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-clone"></i> مراجعة البطاقات</div>
+          <span class="flashcard-counter" id="fcCounter">0 / 0</span>
+        </div>
+
+        <div class="flashcard-container">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="flashcard-label">السؤال</div>
+                <div class="flashcard-text" id="fcFrontText">أضف بطاقات للبدء</div>
+              </div>
+              <div class="flashcard-back">
+                <div class="flashcard-label">الجواب</div>
+                <div class="flashcard-text" id="fcBackText">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-nav">
+            <button class="btn btn-secondary" onclick="prevCard()"><i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-primary btn-sm" onclick="shuffleCards()"><i class="fas fa-random"></i> خلط</button>
+            <button class="btn btn-secondary" onclick="nextCard()"><i class="fas fa-arrow-left"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cornell Notes -->
+    <div class="tab-content" id="study-notes">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-sticky-note"></i> ملاحظات كورنيل</div>
+          <button class="btn btn-sm btn-secondary" onclick="saveCornellNote()"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+        <div class="input-group">
+          <label>عنوان الموضوع</label>
+          <input type="text" class="input" id="cornellTitle" placeholder="عنوان الدرس أو الموضوع">
+        </div>
+        <div class="cornell-note">
+          <div class="cornell-cue">
+            <div class="cornell-label">كلمات مفتاحية / أسئلة</div>
+            <textarea id="cornellCue" placeholder="اكتب الكلمات المفتاحية والأسئلة هنا..."></textarea>
+          </div>
+          <div class="cornell-notes">
+            <div class="cornell-label">ملاحظات</div>
+            <textarea id="cornellNotes" placeholder="اكتب ملاحظاتك التفصيلية هنا..."></textarea>
+          </div>
+          <div class="cornell-summary">
+            <div class="cornell-label">📋 ملخص</div>
+            <textarea id="cornellSummary" placeholder="لخّص ما تعلمته بكلماتك الخاصة..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading Tracker -->
+    <div class="tab-content" id="study-reading">
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-book"></i> إضافة كتاب</div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="input-group">
+            <label>اسم الكتاب</label>
+            <input type="text" class="input" id="bookTitle" placeholder="اسم الكتاب">
+          </div>
+          <div class="input-group">
+            <label>المؤلف</label>
+            <input type="text" class="input" id="bookAuthor" placeholder="اسم المؤلف">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addBook()"><i class="fas fa-plus"></i> إضافة كتاب</button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-library"></i> مكتبتي</div>
+        </div>
+        <div id="bookList">
+          <div class="empty-state">
+            <i class="fas fa-book-open"></i>
+            <p>لم تضف أي كتاب بعد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HABITS ==================== -->
+  <div class="page" id="page-habits">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-sync-alt"></i> متتبع العادات</div>
+      <div class="page-desc">ابنِ عادات إيجابية وتتبع التزامك يومياً</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="task-input-area">
+        <input type="text" class="input" id="habitInput" placeholder="🔄 أضف عادة جديدة..." onkeypress="if(event.key==='Enter')addHabit()">
+        <select class="priority-select" id="habitIcon">
+          <option value="📖">📖 قراءة</option>
+          <option value="🏃">🏃 رياضة</option>
+          <option value="💧">💧 ماء</option>
+          <option value="🧘">🧘 تأمل</option>
+          <option value="📝">📝 كتابة</option>
+          <option value="🌅">🌅 استيقاظ مبكر</option>
+          <option value="💤">💤 نوم مبكر</option>
+          <option value="🍎">🍎 أكل صحي</option>
+          <option value="📚">📚 دراسة</option>
+          <option value="⭐">⭐ أخرى</option>
+        </select>
+        <button class="btn btn-primary" onclick="addHabit()"><i class="fas fa-plus"></i> إضافة</button>
+      </div>
+    </div>
+
+    <div id="habitsList"></div>
+  </div>
+
+  <!-- ==================== GOALS ==================== -->
+  <div class="page" id="page-goals">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-flag"></i> الأهداف</div>
+      <div class="page-desc">حدد أهدافك وتابع تقدمك نحو تحقيقها</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-plus-circle"></i> إضافة هدف جديد</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div class="input-group">
+          <label>عنوان الهدف</label>
+          <input type="text" class="input" id="goalTitle" placeholder="مثال: تعلم البرمجة">
+        </div>
+        <div class="input-group">
+          <label>الموعد النهائي</label>
+          <input type="date" class="input" id="goalDeadline">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>وصف الهدف</label>
+        <input type="text" class="input" id="goalDesc" placeholder="وصف مختصر للهدف...">
+      </div>
+      <button class="btn btn-primary" onclick="addGoal()"><i class="fas fa-plus"></i> إضافة هدف</button>
+    </div>
+
+    <div id="goalsList"></div>
+  </div>
+
+  <!-- ==================== JOURNAL ==================== -->
+  <div class="page" id="page-journal">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-book"></i> المذكرة اليومية</div>
+      <div class="page-desc">دوّن أفكارك ومشاعرك وما تشكره</div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-pen-fancy"></i> إدخال جديد</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div class="input-group">
+          <label>كيف تشعر اليوم؟</label>
+          <div style="display:flex;gap:10px;font-size:1.8em;cursor:pointer" id="moodSelector">
+            <span onclick="selectMood('😊', this)" class="mood-opt">😊</span>
+            <span onclick="selectMood('😐', this)" class="mood-opt">😐</span>
+            <span onclick="selectMood('😔', this)" class="mood-opt">😔</span>
+            <span onclick="selectMood('😡', this)" class="mood-opt">😡</span>
+            <span onclick="selectMood('🤩', this)" class="mood-opt">🤩</span>
+            <span onclick="selectMood('😴', this)" class="mood-opt">😴</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>3 أشياء ممتنّ لها</label>
+          <input type="text" class="input" id="gratitude1" placeholder="1. ..." style="margin-bottom:6px">
+          <input type="text" class="input" id="gratitude2" placeholder="2. ..." style="margin-bottom:6px">
+          <input type="text" class="input" id="gratitude3" placeholder="3. ...">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>ماذا حققت اليوم؟ / أفكارك</label>
+        <textarea id="journalContent" placeholder="اكتب ما يدور في ذهنك..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="addJournalEntry()"><i class="fas fa-save"></i> حفظ الإدخال</button>
+    </div>
+
+    <div id="journalList"></div>
+  </div>
+
+  <!-- ==================== STATS ==================== -->
+  <div class="page" id="page-stats">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-chart-bar"></i> الإحصائيات والتقارير</div>
+      <div class="page-desc">تتبع أدائك وتطورك بمرور الوقت</div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:28px">
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-fire"></i></div>
+        <div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">أطول سلسلة</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-tasks"></i></div>
+        <div>
+          <div class="stat-value" id="statTotalTasks">0</div>
+          <div class="stat-label">إجمالي المهام المكتملة</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="stat-value" id="statTotalFocus">0</div>
+          <div class="stat-label">إجمالي ساعات التركيز</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-star"></i></div>
+        <div>
+          <div class="stat-value" id="statTotalXP">0</div>
+          <div class="stat-label">إجمالي نقاط XP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-chart-bar"></i> الإنتاجية الأسبوعية</div>
+        </div>
+        <div class="chart-bar-container" id="weeklyChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-fire"></i> خريطة النشاط</div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:10px">
+          <span style="font-size:0.7em;color:var(--text-muted)">أقل</span>
+          <div style="width:14px;height:14px;border-radius:3px;background:var(--border-color)"></div>
+          <div style="width:14px;height:14px;border-radius:3px;" class="heatmap-cell l1"></div>
+          <div style="width:14px;height:14px;border-radius:3px;" class="heatmap-cell l2"></div>
+          <div style="width:14px;height:14px;border-radius:3px;" class="heatmap-cell l3"></div>
+          <div style="width:14px;height:14px;border-radius:3px;" class="heatmap-cell l4"></div>
+          <span style="font-size:0.7em;color:var(--text-muted)">أكثر</span>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-medal"></i> الأوسمة والإنجازات</div>
+      </div>
+      <div class="badges-grid" id="allBadges"></div>
+    </div>
+  </div>
+
+  <!-- ==================== HEALTH ==================== -->
+  <div class="page" id="page-health">
+    <div class="page-header">
+      <div class="page-title"><i class="fas fa-heart"></i> الصحة والعافية</div>
+      <div class="page-desc">اعتنِ بصحتك الجسدية والنفسية</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-tint" style="color:var(--accent-cyan)"></i> متتبع شرب الماء</div>
+          <span style="color:var(--accent-cyan);font-weight:700" id="waterCount">0 / 8 أكواب</span>
+        </div>
+        <div class="water-glasses" id="waterGlasses"></div>
+        <p style="text-align:center;margin-top:16px;color:var(--text-muted);font-size:0.85em">اضغط على الكوب لتسجيل شرب الماء 💧</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-eye" style="color:var(--accent-green)"></i> قاعدة 20-20-20</div>
+        </div>
+        <div style="text-align:center;padding:20px">
+          <p style="color:var(--text-secondary);margin-bottom:20px;line-height:1.8">كل 20 دقيقة، انظر إلى شيء يبعد 20 قدماً (6 أمتار) لمدة 20 ثانية</p>
+          <div style="font-size:3em;font-weight:900;color:var(--accent-green);margin:20px 0" id="eyeTimer">20</div>
+          <button class="btn btn-primary" onclick="startEyeTimer()"><i class="fas fa-eye"></i> ابدأ 20 ثانية</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-moon" style="color:var(--accent-secondary)"></i> تتبع النوم</div>
+        </div>
+        <div style="text-align:center;padding:10px">
+          <div class="grid-2" style="margin-bottom:16px">
+            <div class="input-group">
+              <label>وقت النوم</label>
+              <input type="time" class="input" id="sleepTime" value="23:00">
+            </div>
+            <div class="input-group">
+              <label>وقت الاستيقاظ</label>
+              <input type="time" class="input" id="wakeTime" value="07:00">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="calcSleep()"><i class="fas fa-calculator"></i> احسب ساعات النوم</button>
+          <div class="sleep-display" id="sleepResult">8 ساعات</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><i class="fas fa-walking" style="color:var(--accent-orange)"></i> تذكير الحركة</div>
+        </div>
+        <div style="text-align:center;padding:20px">
+          <p style="color:var(--text-secondary);margin-bottom:20px">تذكير كل ساعة للوقوف والتمدد</p>
+          <div style="font-size:2.5em;margin:20px 0" id="moveTimer">⏸️</div>
+          <button class="btn btn-primary" onclick="toggleMoveReminder()" id="moveBtn"><i class="fas fa-bell"></i> تفعيل التذكير</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">تعديل المهمة</div>
+      <button class="modal-close" onclick="closeModal('taskModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="input-group">
+      <label>نص المهمة</label>
+      <input type="text" class="input" id="editTaskInput">
+    </div>
+    <div class="input-group">
+      <label>الأولوية</label>
+      <select class="priority-select" id="editTaskPriority" style="width:100%">
+        <option value="low">🟢 عادي</option>
+        <option value="medium">🟡 متوسط</option>
+        <option value="high">🔴 عاجل</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveEditTask()"><i class="fas fa-save"></i> حفظ التعديلات</button>
+  </div>
+</div>
+
+<!-- Notification Container -->
+<div id="notifContainer"></div>
+
+<script>
+// ==================== APP STATE ====================
+let state = {
+  tasks: [],
+  habits: [],
+  goals: [],
+  flashcards: [],
+  journal: [],
+  books: [],
+  xp: 0,
+  level: 1,
+  streak: 0,
+  lastActiveDate: null,
+  pomoSessions: 0,
+  pomoTotalSessions: 0,
+  pomoMinutes: 0,
+  totalTasksCompleted: 0,
+  totalFocusMinutes: 0,
+  weeklyData: [0,0,0,0,0,0,0],
+  heatmapData: [],
+  waterGlasses: 0,
+  cornellNotes: [],
+  badges: {},
+  currentFilter: 'all'
+};
+
+function loadState() {
+  const saved = localStorage.getItem('masarAppState');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    } catch(e) {}
+  }
+  checkStreak();
+}
+
+function saveState() {
+  localStorage.setItem('masarAppState', JSON.stringify(state));
+}
+
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (!state.lastActiveDate) {
+    state.lastActiveDate = today;
+    state.streak = 1;
+  } else if (state.lastActiveDate !== today) {
+    const last = new Date(state.lastActiveDate);
+    const now = new Date();
+    const diff = Math.floor((now - last) / (1000*60*60*24));
+    if (diff === 1) {
+      state.streak++;
+    } else if (diff > 1) {
+      state.streak = 1;
+    }
+    state.lastActiveDate = today;
+  }
+  saveState();
+}
+
+// ==================== NAVIGATION ====================
+function navigateTo(pageId, navItem) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  if (navItem) navItem.classList.add('active');
+  if (window.innerWidth < 768) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+  updateDashboard();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ==================== NOTIFICATIONS ====================
+function showNotif(msg, type = 'success') {
+  const container = document.getElementById('notifContainer');
+  const notif = document.createElement('div');
+  notif.className = 'notification ' + type;
+  notif.innerHTML = '<i class="fas fa-' + (type==='success'?'check-circle':type==='xp'?'star':type==='info'?'info-circle':'exclamation-triangle') + '"></i> ' + msg;
+  container.appendChild(notif);
+  setTimeout(() => notif.remove(), 3000);
+}
+
+// ==================== XP SYSTEM ====================
+function addXP(amount, reason) {
+  state.xp += amount;
+  const levels = [0,100,300,600,1000,1500,2200,3000,4000,5500,7000,9000,11000,14000,17000,20000,25000,30000,40000,50000];
+  let newLevel = 1;
+  for (let i = levels.length - 1; i >= 0; i--) {
+    if (state.xp >= levels[i]) { newLevel = i + 1; break; }
+  }
+  if (newLevel > state.level) {
+    state.level = newLevel;
+    showNotif('🎉 مبروك! وصلت للمستوى ' + state.level, 'xp');
+  }
+  state.level = newLevel;
+  updateXPBar();
+  showNotif('+' + amount + ' XP: ' + reason, 'xp');
+  saveState();
+}
+
+function updateXPBar() {
+  const levels = [0,100,300,600,1000,1500,2200,3000,4000,5500,7000,9000,11000,14000,17000,20000,25000,30000,40000,50000];
+  const levelNames = ['🌱 مبتدئ','🌿 متعلم','🌳 نشط','⭐ متقدم','💪 ماهر','🔥 محترف','💎 خبير','🏆 بطل','👑 أسطورة','🌟 أسطوري'];
+  const currentLevelXP = levels[state.level - 1] || 0;
+  const nextLevelXP = levels[state.level] || levels[levels.length - 1];
+  const progress = ((state.xp - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100;
+
+  document.getElementById('xpBarFill').style.width = Math.min(progress, 100) + '%';
+  document.getElementById('xpCurrent').textContent = state.xp;
+  document.getElementById('xpNeeded').textContent = nextLevelXP;
+  document.getElementById('xpLevelBadge').textContent = state.level;
+
+  const levelName = levelNames[Math.min(state.level - 1, levelNames.length - 1)];
+  document.getElementById('xpLevelName').textContent = levelName + ' - المستوى ' + state.level;
+  document.getElementById('userLevelLabel').textContent = levelName;
+  document.getElementById('dashXP').textContent = state.xp;
+}
+
+// ==================== TASKS ====================
+let editingTaskId = null;
+
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const priority = document.getElementById('taskPriority').value;
+  const text = input.value.trim();
+  if (!text) return;
+
+  state.tasks.push({
+    id: Date.now(),
+    text: text,
+    priority: priority,
+    completed: false,
+    createdAt: new Date().toISOString()
+  });
+
+  input.value = '';
+  addXP(5, 'إضافة مهمة جديدة');
+  saveState();
+  renderTasks();
+}
+
+function toggleTask(id) {
+  const task = state.tasks.find(t => t.id === id);
+  if (task) {
+    task.completed = !task.completed;
+    if (task.completed) {
+      state.totalTasksCompleted++;
+      addXP(10, 'إكمال مهمة');
+      checkBadge('firstTask', state.totalTasksCompleted >= 1);
+      checkBadge('task10', state.totalTasksCompleted >= 10);
+      checkBadge('task50', state.totalTasksCompleted >= 50);
+      checkBadge('task100', state.totalTasksCompleted >= 100);
+      updateWeeklyData(1);
+    }
+    saveState();
+    renderTasks();
+    updateDashboard();
+  }
+}
+
+function deleteTask(id) {
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  saveState();
+  renderTasks();
+}
+
+function editTask(id) {
+  const task = state.tasks.find(t => t.id === id);
+  if (task) {
+    editingTaskId = id;
+    document.getElementById('editTaskInput').value = task.text;
+    document.getElementById('editTaskPriority').value = task.priority;
+    document.getElementById('taskModal').classList.add('active');
+  }
+}
+
+function saveEditTask() {
+  const task = state.tasks.find(t => t.id === editingTaskId);
+  if (task) {
+    task.text = document.getElementById('editTaskInput').value;
+    task.priority = document.getElementById('editTaskPriority').value;
+    saveState();
+    renderTasks();
+    closeModal('taskModal');
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function filterTasks(filter, btn) {
+  state.currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTasks();
+}
+
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  let tasks = [...state.tasks].reverse();
+
+  if (state.currentFilter === 'active') tasks = tasks.filter(t => !t.completed);
+  else if (state.currentFilter === 'completed') tasks = tasks.filter(t => t.completed);
+  else if (['high','medium','low'].includes(state.currentFilter)) tasks = tasks.filter(t => t.priority === state.currentFilter);
+
+  if (tasks.length === 0) {
+    list.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>لا توجد مهام</p></div>';
+  } else {
+    list.innerHTML = tasks.map(t => `
+      <li class="task-item ${t.completed ? 'completed' : ''}">
+        <button class="task-check" onclick="toggleTask(${t.id})"><i class="fas fa-check"></i></button>
+        <span class="task-text">${t.text}</span>
+        <span class="task-priority priority-${t.priority}">${t.priority === 'high' ? 'عاجل' : t.priority === 'medium' ? 'متوسط' : 'عادي'}</span>
+        <button class="task-delete" onclick="editTask(${t.id})" title="تعديل"><i class="fas fa-edit"></i></button>
+        <button class="task-delete" onclick="deleteTask(${t.id})" title="حذف"><i class="fas fa-trash"></i></button>
+      </li>
+    `).join('');
+  }
+
+  // Update badge count
+  const activeTasks = state.tasks.filter(t => !t.completed).length;
+  document.getElementById('taskBadge').textContent = activeTasks;
+
+  // Update Eisenhower Matrix
+  const highTasks = state.tasks.filter(t => t.priority === 'high' && !t.completed);
+  const medTasks = state.tasks.filter(t => t.priority === 'medium' && !t.completed);
+  const lowTasks = state.tasks.filter(t => t.priority === 'low' && !t.completed);
+
+  document.getElementById('matrixQ1').innerHTML = highTasks.slice(0,4).map(t => `<div class="matrix-task">${t.text}</div>`).join('') || '<p style="color:var(--text-muted);font-size:0.8em">فارغ</p>';
+  document.getElementById('matrixQ2').innerHTML = medTasks.slice(0,4).map(t => `<div class="matrix-task">${t.text}</div>`).join('') || '<p style="color:var(--text-muted);font-size:0.8em">فارغ</p>';
+  document.getElementById('matrixQ3').innerHTML = lowTasks.slice(0,4).map(t => `<div class="matrix-task">${t.text}</div>`).join('') || '<p style="color:var(--text-muted);font-size:0.8em">فارغ</p>';
+  document.getElementById('matrixQ4').innerHTML = '<p style="color:var(--text-muted);font-size:0.8em">اسحب المهام غير المهمة هنا</p>';
+}
+
+// ==================== POMODORO ====================
+let pomoInterval = null;
+let pomoRunning = false;
+let pomoTimeLeft = 25 * 60;
+let pomoMode = 'work';
+let pomoSessionCount = 0;
+const pomoModes = { work: 25*60, short: 5*60, long: 15*60 };
+
+function setPomoMode(mode, btn) {
+  pomoMode = mode;
+  pomoTimeLeft = pomoModes[mode];
+  pomoRunning = false;
+  clearInterval(pomoInterval);
+  document.getElementById('pomoPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.querySelectorAll('.pomo-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const labels = { work: 'وقت التركيز', short: 'راحة قصيرة', long: 'راحة طويلة' };
+  document.getElementById('pomoLabel').textContent = labels[mode];
+  updatePomoDisplay();
+}
+
+function togglePomo() {
+  if (pomoRunning) {
+    clearInterval(pomoInterval);
+    pomoRunning = false;
+    document.getElementById('pomoPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  } else {
+    pomoRunning = true;
+    document.getElementById('pomoPlayBtn').innerHTML = '<i class="fas fa-pause"></i>';
+    pomoInterval = setInterval(() => {
+      pomoTimeLeft--;
+      if (pomoTimeLeft <= 0) {
+        clearInterval(pomoInterval);
+        pomoRunning = false;
+        document.getElementById('pomoPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+        onPomoComplete();
+      }
+      updatePomoDisplay();
+    }, 1000);
+  }
+}
+
+function resetPomo() {
+  clearInterval(pomoInterval);
+  pomoRunning = false;
+  pomoTimeLeft = pomoModes[pomoMode];
+  document.getElementById('pomoPlayBtn').innerHTML = '<i class="fas fa-play"></i>';
+  updatePomoDisplay();
+}
+
+function skipPomo() {
+  onPomoComplete();
+}
+
+function onPomoComplete() {
+  clearInterval(pomoInterval);
+  pomoRunning = false;
+
+  if (pomoMode === 'work') {
+    pomoSessionCount++;
+    state.pomoSessions++;
+    state.pomoTotalSessions++;
+    state.pomoMinutes += 25;
+    state.totalFocusMinutes += 25;
+    addXP(25, 'إكمال جلسة تركيز');
+    checkBadge('focus10', state.pomoTotalSessions >= 10);
+    checkBadge('focus50', state.pomoTotalSessions >= 50);
+    checkBadge('focus100h', state.totalFocusMinutes >= 6000);
+    updateWeeklyData(2);
+
+    // Fill session dot
+    for (let i = 0; i < 4; i++) {
+      const dot = document.getElementById('pomoDot' + i);
+      if (i < (pomoSessionCount % 4 || (pomoSessionCount > 0 ? 4 : 0))) {
+        dot.classList.add('filled');
+      } else {
+        dot.classList.remove('filled');
+      }
+    }
+
+    if (pomoSessionCount % 4 === 0) {
+      setPomoMode('long', document.querySelectorAll('.pomo-tab')[2]);
+    } else {
+      setPomoMode('short', document.querySelectorAll('.pomo-tab')[1]);
+    }
+
+    showNotif('🎉 أحسنت! جلسة تركيز مكتملة', 'success');
+    // Try to play notification sound
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 800;
+      gain.gain.value = 0.1;
+      osc.start();
+      setTimeout(() => { osc.frequency.value = 1000; }, 200);
+      setTimeout(() => { osc.stop(); ctx.close(); }, 400);
+    } catch(e) {}
+  } else {
+    setPomoMode('work', document.querySelectorAll('.pomo-tab')[0]);
+    showNotif('☕ انتهت الراحة - هيا نعمل!', 'info');
+  }
+
+  document.getElementById('pomoTodaySessions').textContent = state.pomoSessions;
+  document.getElementById('pomoTodayMinutes').textContent = state.pomoMinutes;
+  document.getElementById('pomoTotalSessions').textContent = state.pomoTotalSessions;
+  saveState();
+  updateDashboard();
+}
+
+function updatePomoDisplay() {
+  const mins = Math.floor(pomoTimeLeft / 60);
+  const secs = pomoTimeLeft % 60;
+  document.getElementById('pomoTime').textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+
+  const total = pomoModes[pomoMode];
+  const progress = ((total - pomoTimeLeft) / total) * 879.6;
+  document.getElementById('pomoProgress').setAttribute('stroke-dashoffset', 879.6 - progress);
+}
+
+// ==================== SOUNDS (Web Audio API) ====================
+let audioCtx = null;
+let activeSounds = {};
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function createNoise(type) {
+  const ctx = getAudioCtx();
+  const bufferSize = 2 * ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const output = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    output[i] = Math.random() * 2 - 1;
+  }
+
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.loop = true;
+
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  gain.gain.value = 0.15;
+
+  if (type === 'rain') { filter.type = 'lowpass'; filter.frequency.value = 1500; }
+  else if (type === 'ocean') { filter.type = 'lowpass'; filter.frequency.value = 600; }
+  else if (type === 'fire') { filter.type = 'bandpass'; filter.frequency.value = 300; filter.Q.value = 0.5; }
+  else if (type === 'forest') { filter.type = 'highpass'; filter.frequency.value = 2000; gain.gain.value = 0.05; }
+  else if (type === 'cafe') { filter.type = 'bandpass'; filter.frequency.value = 800; filter.Q.value = 0.3; gain.gain.value = 0.08; }
+  else if (type === 'wind') { filter.type = 'lowpass'; filter.frequency.value = 400; gain.gain.value = 0.12; }
+  else if (type === 'birds') { filter.type = 'highpass'; filter.frequency.value = 3000; gain.gain.value = 0.04; }
+  else if (type === 'white') { filter.type = 'allpass'; gain.gain.value = 0.08; }
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  source.start();
+
+  return { source, gain, filter };
+}
+
+function toggleSound(type, card) {
+  if (activeSounds[type]) {
+    activeSounds[type].source.stop();
+    delete activeSounds[type];
+    card.classList.remove('active');
+  } else {
+    activeSounds[type] = createNoise(type);
+    card.classList.add('active');
+  }
+}
+
+function adjustVolume(type, val) {
+  if (activeSounds[type]) {
+    activeSounds[type].gain.gain.value = val / 100 * 0.3;
+  }
+}
+
+function stopAllSounds() {
+  Object.keys(activeSounds).forEach(key => {
+    activeSounds[key].source.stop();
+    delete activeSounds[key];
+  });
+  document.querySelectorAll('.sound-card').forEach(c => c.classList.remove('active'));
+}
+
+// ==================== BREATHING ====================
+let breathingInterval = null;
+let breathingActive = false;
+let breathingMode = { inhale: 4, hold: 7, exhale: 8 };
+
+function setBreathingMode(mode, btn) {
+  document.querySelectorAll('#page-focus .section-tabs:nth-of-type(2) .section-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  if (mode === '478') { breathingMode = { inhale: 4, hold: 7, exhale: 8 }; document.getElementById('breathingDesc').textContent = 'شهيق 4 ثوانٍ - حبس 7 ثوانٍ - زفير 8 ثوانٍ'; }
+  else if (mode === 'box') { breathingMode = { inhale: 4, hold: 4, exhale: 4 }; document.getElementById('breathingDesc').textContent = 'شهيق 4 - حبس 4 - زفير 4 - حبس 4'; }
+  else { breathingMode = { inhale: 5, hold: 0, exhale: 7 }; document.getElementById('breathingDesc').textContent = 'شهيق 5 ثوانٍ - زفير 7 ثوانٍ'; }
+
+  if (breathingActive) toggleBreathing();
+}
+
+function toggleBreathing() {
+  if (breathingActive) {
+    clearInterval(breathingInterval);
+    breathingActive = false;
+    document.getElementById('breathingBtn').innerHTML = '<i class="fas fa-play"></i> ابدأ التمرين';
+    document.getElementById('breathingCircle').className = 'breathing-circle';
+    document.getElementById('breathingText').textContent = 'ابدأ';
+  } else {
+    breathingActive = true;
+    document.getElementById('breathingBtn').innerHTML = '<i class="fas fa-stop"></i> إيقاف';
+    runBreathingCycle();
+  }
+}
+
+function runBreathingCycle() {
+  if (!breathingActive) return;
+  const circle = document.getElementById('breathingCircle');
+  const text = document.getElementById('breathingText');
+  let phase = 'inhale';
+  let counter = breathingMode.inhale;
+
+  circle.className = 'breathing-circle inhale';
+  text.textContent = 'شهيق ' + counter;
+
+  breathingInterval = setInterval(() => {
+    if (!breathingActive) return;
+    counter--;
+    if (counter <= 0) {
+      if (phase === 'inhale') {
+        if (breathingMode.hold > 0) {
+          phase = 'hold';
+          counter = breathingMode.hold;
+          circle.className = 'breathing-circle hold';
+        } else {
+          phase = 'exhale';
+          counter = breathingMode.exhale;
+          circle.className = 'breathing-circle exhale';
+        }
+      } else if (phase === 'hold') {
+        phase = 'exhale';
+        counter = breathingMode.exhale;
+        circle.className = 'breathing-circle exhale';
+      } else {
+        phase = 'inhale';
+        counter = breathingMode.inhale;
+        circle.className = 'breathing-circle inhale';
+      }
+    }
+    const labels = { inhale: 'شهيق', hold: 'حبس', exhale: 'زفير' };
+    text.textContent = labels[phase] + ' ' + counter;
+  }, 1000);
+}
+
+function switchFocusTab(tab, btn) {
+  document.querySelectorAll('#page-focus .tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('focus-' + tab).classList.add('active');
+  const tabBtns = document.querySelectorAll('#page-focus > .section-tabs:first-of-type .section-tab');
+  tabBtns.forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// ==================== FLASHCARDS ====================
+let currentCardIndex = 0;
+
+function addFlashcard() {
+  const q = document.getElementById('fcQuestion').value.trim();
+  const a = document.getElementById('fcAnswer').value.trim();
+  if (!q || !a) return;
+
+  state.flashcards.push({ id: Date.now(), question: q, answer: a });
+  document.getElementById('fcQuestion').value = '';
+  document.getElementById('fcAnswer').value = '';
+  addXP(5, 'إضافة بطاقة تعليمية');
+  checkBadge('cards100', state.flashcards.length >= 100);
+  saveState();
+  showCard();
+  showNotif('✅ تمت إضافة البطاقة', 'success');
+}
+
+function showCard() {
+  if (state.flashcards.length === 0) {
+    document.getElementById('fcFrontText').textContent = 'أضف بطاقات للبدء';
+    document.getElementById('fcBackText').textContent = '-';
+    document.getElementById('fcCounter').textContent = '0 / 0';
+    return;
+  }
+  if (currentCardIndex >= state.flashcards.length) currentCardIndex = 0;
+  if (currentCardIndex < 0) currentCardIndex = state.flashcards.length - 1;
+
+  const card = state.flashcards[currentCardIndex];
+  document.getElementById('fcFrontText').textContent = card.question;
+  document.getElementById('fcBackText').textContent = card.answer;
+  document.getElementById('fcCounter').textContent = (currentCardIndex + 1) + ' / ' + state.flashcards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { currentCardIndex++; showCard(); }
+function prevCard() { currentCardIndex--; showCard(); }
+function shuffleCards() {
+  for (let i = state.flashcards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+  }
+  currentCardIndex = 0;
+  showCard();
+  showNotif('🔀 تم خلط البطاقات', 'info');
+}
+
+function switchStudyTab(tab, btn) {
+  document.querySelectorAll('#page-study .tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('study-' + tab).classList.add('active');
+  const tabBtns = document.querySelectorAll('#page-study > .section-tabs .section-tab');
+  tabBtns.forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// ==================== CORNELL NOTES ====================
+function saveCornellNote() {
+  const title = document.getElementById('cornellTitle').value.trim();
+  const cue = document.getElementById('cornellCue').value.trim();
+  const notes = document.getElementById('cornellNotes').value.trim();
+  const summary = document.getElementById('cornellSummary').value.trim();
+
+  if (!title && !notes) return;
+
+  state.cornellNotes.push({
+    id: Date.now(), title, cue, notes, summary,
+    date: new Date().toISOString()
+  });
+
+  addXP(15, 'حفظ ملاحظات كورنيل');
+  saveState();
+  showNotif('📝 تم حفظ الملاحظات', 'success');
+  document.getElementById('cornellTitle').value = '';
+  document.getElementById('cornellCue').value = '';
+  document.getElementById('cornellNotes').value = '';
+  document.getElementById('cornellSummary').value = '';
+}
+
+// ==================== READING TRACKER ====================
+function addBook() {
+  const title = document.getElementById('bookTitle').value.trim();
+  const author = document.getElementById('bookAuthor').value.trim();
+  if (!title) return;
+
+  state.books.push({ id: Date.now(), title, author, status: 'reading', rating: 0 });
+  document.getElementById('bookTitle').value = '';
+  document.getElementById('bookAuthor').value = '';
+  addXP(5, 'إضافة كتاب');
+  saveState();
+  renderBooks();
+}
+
+function toggleBookStatus(id) {
+  const book = state.books.find(b => b.id === id);
+  if (book) {
+    const statuses = ['reading', 'completed', 'wishlist'];
+    const idx = statuses.indexOf(book.status);
+    book.status = statuses[(idx + 1) % 3];
+    if (book.status === 'completed') addXP(20, 'إكمال كتاب');
+    saveState();
+    renderBooks();
+  }
+}
+
+function deleteBook(id) {
+  state.books = state.books.filter(b => b.id !== id);
+  saveState();
+  renderBooks();
+}
+
+function renderBooks() {
+  const list = document.getElementById('bookList');
+  if (state.books.length === 0) {
+    list.innerHTML = '<div class="empty-state"><i class="fas fa-book-open"></i><p>لم تضف أي كتاب بعد</p></div>';
+    return;
+  }
+  const statusIcons = { reading: '📖', completed: '✅', wishlist: '📌' };
+  const statusLabels = { reading: 'أقرأ حالياً', completed: 'مكتمل', wishlist: 'أريد قراءته' };
+  list.innerHTML = state.books.map(b => `
+    <div class="book-item">
+      <div class="book-cover">${statusIcons[b.status]}</div>
+      <div class="book-info">
+        <div class="book-title">${b.title}</div>
+        <div class="book-author">${b.author || 'غير محدد'} · ${statusLabels[b.status]}</div>
+      </div>
+      <button class="btn btn-sm btn-secondary" onclick="toggleBookStatus(${b.id})"><i class="fas fa-exchange-alt"></i></button>
+      <button class="task-delete" onclick="deleteBook(${b.id})"><i class="fas fa-trash"></i></button>
+    </div>
+  `).join('');
+}
+
+// ==================== HABITS ====================
+function addHabit() {
+  const input = document.getElementById('habitInput');
+  const icon = document.getElementById('habitIcon').value;
+  const text = input.value.trim();
+  if (!text) return;
+
+  state.habits.push({
+    id: Date.now(),
+    name: text,
+    icon: icon,
+    days: {},
+    streak: 0
+  });
+
+  input.value = '';
+  addXP(5, 'إضافة عادة جديدة');
+  saveState();
+  renderHabits();
+}
+
+function toggleHabitDay(habitId, dayKey) {
+  const habit = state.habits.find(h => h.id === habitId);
+  if (habit) {
+    if (habit.days[dayKey]) {
+      delete habit.days[dayKey];
+    } else {
+      habit.days[dayKey] = true;
+      addXP(5, 'تحقيق عادة');
+    }
+    // Calc streak
+    let streak = 0;
+    const today = new Date();
+    for (let i = 0; i < 365; i++) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().split('T')[0];
+      if (habit.days[key]) streak++;
+      else break;
+    }
+    habit.streak = streak;
+    checkBadge('habit7', streak >= 7);
+    checkBadge('habit30', streak >= 30);
+    saveState();
+    renderHabits();
+    updateDashboard();
+  }
+}
+
+function deleteHabit(id) {
+  state.habits = state.habits.filter(h => h.id !== id);
+  saveState();
+  renderHabits();
+}
+
+function renderHabits() {
+  const container = document.getElementById('habitsList');
+  if (state.habits.length === 0) {
+    container.innerHTML = '<div class="card"><div class="empty-state"><i class="fas fa-sync-alt"></i><p>لم تضف أي عادة بعد</p></div></div>';
+    return;
+  }
+
+  const today = new Date();
+  const dayNames = ['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'];
+
+  container.innerHTML = state.habits.map(habit => {
+    let daysHTML = '';
+    let checkedDays = 0;
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().split('T')[0];
+      const checked = habit.days[key];
+      if (checked) checkedDays++;
+      const dayName = dayNames[d.getDay()];
+      daysHTML += `<button class="habit-day ${checked?'checked':''}" onclick="toggleHabitDay(${habit.id},'${key}')">${i===0?'اليوم':dayName}</button>`;
+    }
+    const progress = (checkedDays / 7 * 100);
+
+    return `
+      <div class="habit-item">
+        <div class="habit-icon" style="background:rgba(124,58,237,0.12)">${habit.icon}</div>
+        <div class="habit-info">
+          <div class="habit-name">${habit.name}</div>
+          <div class="habit-streak">🔥 سلسلة: ${habit.streak} يوم</div>
+          <div class="habit-progress"><div class="habit-progress-fill" style="width:${progress}%"></div></div>
+        </div>
+        <div class="habit-days">${daysHTML}</div>
+        <button class="habit-delete" onclick="deleteHabit(${habit.id})"><i class="fas fa-trash"></i></button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== GOALS ====================
+function addGoal() {
+  const title = document.getElementById('goalTitle').value.trim();
+  const deadline = document.getElementById('goalDeadline').value;
+  const desc = document.getElementById('goalDesc').value.trim();
+  if (!title) return;
+
+  state.goals.push({
+    id: Date.now(), title, desc, deadline,
+    progress: 0, createdAt: new Date().toISOString()
+  });
+
+  document.getElementById('goalTitle').value = '';
+  document.getElementById('goalDeadline').value = '';
+  document.getElementById('goalDesc').value = '';
+  addXP(10, 'إضافة هدف جديد');
+  saveState();
+  renderGoals();
+}
+
+function updateGoalProgress(id, val) {
+  const goal = state.goals.find(g => g.id === id);
+  if (goal) {
+    goal.progress = parseInt(val);
+    if (goal.progress >= 100) {
+      addXP(50, 'تحقيق هدف! 🎯');
+      checkBadge('goal1', true);
+      showNotif('🎯 مبروك! حققت هدفك: ' + goal.title, 'success');
+    }
+    saveState();
+    renderGoals();
+  }
+}
+
+function deleteGoal(id) {
+  state.goals = state.goals.filter(g => g.id !== id);
+  saveState();
+  renderGoals();
+}
+
+function renderGoals() {
+  const container = document.getElementById('goalsList');
+  if (state.goals.length === 0) {
+    container.innerHTML = '<div class="card"><div class="empty-state"><i class="fas fa-flag"></i><p>لم تحدد أي أهداف بعد</p></div></div>';
+    return;
+  }
+
+  const colors = ['var(--accent-primary)','var(--accent-blue)','var(--accent-green)','var(--accent-orange)','var(--accent-pink)','var(--accent-cyan)'];
+
+  container.innerHTML = state.goals.map((g, i) => {
+    const color = colors[i % colors.length];
+    const daysLeft = g.deadline ? Math.ceil((new Date(g.deadline) - new Date()) / (1000*60*60*24)) : '∞';
+    return `
+      <div class="goal-item">
+        <div class="goal-header">
+          <div class="goal-title-area">
+            <h3>🎯 ${g.title}</h3>
+            <div class="goal-deadline">${g.desc || ''} ${g.deadline ? '· باقي ' + daysLeft + ' يوم' : ''}</div>
+          </div>
+          <div class="goal-actions">
+            <button class="task-delete" onclick="deleteGoal(${g.id})"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" style="width:${g.progress}%;background:${color}"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span>${g.progress}% مكتمل</span>
+          <span>
+            <input type="range" min="0" max="100" value="${g.progress}" 
+              style="width:120px" class="sound-volume"
+              oninput="updateGoalProgress(${g.id}, this.value)">
+          </span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== JOURNAL ====================
+let selectedMood = '😊';
+
+function selectMood(mood, el) {
+  selectedMood = mood;
+  document.querySelectorAll('.mood-opt').forEach(m => m.style.transform = 'scale(1)');
+  el.style.transform = 'scale(1.3)';
+}
+
+function addJournalEntry() {
+  const content = document.getElementById('journalContent').value.trim();
+  const g1 = document.getElementById('gratitude1').value.trim();
+  const g2 = document.getElementById('gratitude2').value.trim();
+  const g3 = document.getElementById('gratitude3').value.trim();
+
+  if (!content && !g1 && !g2 && !g3) return;
+
+  state.journal.push({
+    id: Date.now(),
+    mood: selectedMood,
+    content,
+    gratitude: [g1, g2, g3].filter(g => g),
+    date: new Date().toISOString()
+  });
+
+  document.getElementById('journalContent').value = '';
+  document.getElementById('gratitude1').value = '';
+  document.getElementById('gratitude2').value = '';
+  document.getElementById('gratitude3').value = '';
+  addXP(15, 'كتابة في المذكرة');
+  saveState();
+  renderJournal();
+}
+
+function deleteJournalEntry(id) {
+  state.journal = state.journal.filter(j => j.id !== id);
+  saveState();
+  renderJournal();
+}
+
+function renderJournal() {
+  const container = document.getElementById('journalList');
+  if (state.journal.length === 0) {
+    container.innerHTML = '<div class="card"><div class="empty-state"><i class="fas fa-book"></i><p>لم تكتب أي إدخال بعد</p></div></div>';
+    return;
+  }
+
+  container.innerHTML = [...state.journal].reverse().map(j => {
+    const date = new Date(j.date);
+    const dateStr = date.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const gratitudeHTML = j.gratitude.length > 0 ? `
+      <div class="journal-gratitude">
+        <h4>🙏 أنا ممتنّ لـ:</h4>
+        <ul>${j.gratitude.map(g => '<li>' + g + '</li>').join('')}</ul>
+      </div>
+    ` : '';
+
+    return `
+      <div class="journal-entry">
+        <div class="journal-date">
+          <span class="journal-mood">${j.mood}</span>
+          <span>${dateStr}</span>
+          <button class="task-delete" style="margin-right:auto" onclick="deleteJournalEntry(${j.id})"><i class="fas fa-trash"></i></button>
+        </div>
+        <div class="journal-content">${j.content}</div>
+        ${gratitudeHTML}
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== HEALTH ====================
+function initWaterTracker() {
+  const container = document.getElementById('waterGlasses');
+  container.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const glass = document.createElement('div');
+    glass.className = 'water-glass' + (i < state.waterGlasses ? ' filled' : '');
+    glass.onclick = () => {
+      if (i < state.waterGlasses) {
+        state.waterGlasses = i;
+      } else {
+        state.waterGlasses = i + 1;
+        if (state.waterGlasses === 8) {
+          addXP(10, 'شرب 8 أكواب ماء');
+          showNotif('💧 أحسنت! أكملت 8 أكواب', 'success');
+        }
+      }
+      saveState();
+      initWaterTracker();
+    };
+    container.appendChild(glass);
+  }
+  document.getElementById('waterCount').textContent = state.waterGlasses + ' / 8 أكواب';
+}
+
+function startEyeTimer() {
+  let count = 20;
+  const display = document.getElementById('eyeTimer');
+  const interval = setInterval(() => {
+    count--;
+    display.textContent = count;
+    if (count <= 0) {
+      clearInterval(interval);
+      display.textContent = '✅';
+      addXP(3, 'تمرين العين');
+      showNotif('👁️ أحسنت! عيناك تشكرك', 'success');
+      setTimeout(() => { display.textContent = '20'; }, 3000);
+    }
+  }, 1000);
+}
+
+function calcSleep() {
+  const sleep = document.getElementById('sleepTime').value;
+  const wake = document.getElementById('wakeTime').value;
+  if (!sleep || !wake) return;
+
+  const [sh, sm] = sleep.split(':').map(Number);
+  const [wh, wm] = wake.split(':').map(Number);
+  let sleepMins = sh * 60 + sm;
+  let wakeMins = wh * 60 + wm;
+  if (wakeMins < sleepMins) wakeMins += 24 * 60;
+  const total = wakeMins - sleepMins;
+  const hours = Math.floor(total / 60);
+  const mins = total % 60;
+  document.getElementById('sleepResult').textContent = hours + ' ساعة ' + (mins > 0 ? 'و ' + mins + ' دقيقة' : '');
+
+  const color = hours >= 7 && hours <= 9 ? 'var(--accent-green)' : hours < 6 ? 'var(--accent-red)' : 'var(--accent-orange)';
+  document.getElementById('sleepResult').style.color = color;
+}
+
+let moveReminderInterval = null;
+function toggleMoveReminder() {
+  const btn = document.getElementById('moveBtn');
+  const display = document.getElementById('moveTimer');
+  if (moveReminderInterval) {
+    clearInterval(moveReminderInterval);
+    moveReminderInterval = null;
+    btn.innerHTML = '<i class="fas fa-bell"></i> تفعيل التذكير';
+    display.textContent = '⏸️';
+  } else {
+    let mins = 60;
+    display.textContent = '⏳ ' + mins + ' دقيقة';
+    btn.innerHTML = '<i class="fas fa-bell-slash"></i> إيقاف التذكير';
+    moveReminderInterval = setInterval(() => {
+      mins--;
+      display.textContent = '⏳ ' + mins + ' دقيقة';
+      if (mins <= 0) {
+        showNotif('🚶 وقت الحركة! قف وتمدد قليلاً', 'warning');
+        mins = 60;
+        addXP(3, 'تذكير حركة');
+      }
+    }, 60000);
+    showNotif('⏰ سيتم تذكيرك كل ساعة', 'info');
+  }
+}
+
+// ==================== BADGES ====================
+const badgeDefinitions = {
+  firstTask: { icon: '🏅', name: 'البداية', desc: 'أكمل أول مهمة' },
+  task10: { icon: '⭐', name: 'منجز', desc: 'أكمل 10 مهام' },
+  task50: { icon: '💪', name: 'قوي', desc: 'أكمل 50 مهمة' },
+  task100: { icon: '🏆', name: 'بطل المهام', desc: 'أكمل 100 مهمة' },
+  focus10: { icon: '🎯', name: 'مركّز', desc: '10 جلسات تركيز' },
+  focus50: { icon: '🔥', name: 'محترق', desc: '50 جلسة تركيز' },
+  focus100h: { icon: '💎', name: 'ماسي', desc: '100 ساعة تركيز' },
+  habit7: { icon: '📅', name: 'المثابر', desc: 'سلسلة 7 أيام عادة' },
+  habit30: { icon: '🗓️', name: 'الحديدي', desc: 'سلسلة 30 يوم عادة' },
+  goal1: { icon: '🎯', name: 'محقق الأهداف', desc: 'حقق أول هدف' },
+  cards100: { icon: '🗂️', name: 'المتعلم', desc: '100 بطاقة تعليمية' },
+  streak7: { icon: '🔥', name: 'ملتزم', desc: '7 أيام متتالية' }
+};
+
+function checkBadge(id, condition) {
+  if (condition && !state.badges[id]) {
+    state.badges[id] = true;
+    const badge = badgeDefinitions[id];
+    showNotif('🏅 وسام جديد: ' + badge.name + ' - ' + badge.desc, 'xp');
+    addXP(30, 'وسام: ' + badge.name);
+    saveState();
+  }
+}
+
+function renderBadges(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = Object.entries(badgeDefinitions).map(([id, badge]) => {
+    const earned = state.badges[id];
+    return `
+      <div class="badge-item ${earned ? 'earned' : 'locked'}">
+        <div class="badge-icon">${badge.icon}</div>
+        <div class="badge-name">${badge.name}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== STATS ====================
+function updateWeeklyData(amount) {
+  const dayIndex = new Date().getDay();
+  state.weeklyData[dayIndex] = (state.weeklyData[dayIndex] || 0) + amount;
+  saveState();
+}
+
+function renderWeeklyChart() {
+  const container = document.getElementById('weeklyChart');
+  const days = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+  const max = Math.max(...state.weeklyData, 1);
+
+  container.innerHTML = state.weeklyData.map((val, i) => {
+    const height = (val / max * 150) || 4;
+    const isToday = i === new Date().getDay();
+    return `
+      <div class="chart-bar-wrapper">
+        <div class="chart-bar" style="height:${height}px;${isToday ? 'background:var(--accent-green)' : ''}">
+          <span class="chart-bar-value">${val}</span>
+        </div>
+        <span class="chart-bar-label" style="${isToday ? 'color:var(--accent-green)' : ''}">${days[i]}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderHeatmap() {
+  const container = document.getElementById('heatmapGrid');
+  container.innerHTML = '';
+  for (let i = 27; i >= 0; i--) {
+    const cell = document.createElement('div');
+    const activity = Math.floor(Math.random() * 5);
+    cell.className = 'heatmap-cell' + (activity > 0 ? ' l' + activity : '');
+    container.appendChild(cell);
+  }
+}
+
+// ==================== QUOTES ====================
+const quotes = [
+  { text: "النجاح ليس نهائياً، والفشل ليس قاتلاً، الشجاعة للاستمرار هي ما يهم", author: "ونستون تشرشل" },
+  { text: "لا تنتظر الفرصة، بل اصنعها", author: "جورج برنارد شو" },
+  { text: "كل خبير كان يوماً ما مبتدئاً", author: "هيلين هايز" },
+  { text: "الطريقة الوحيدة للقيام بعمل عظيم هي أن تحب ما تفعله", author: "ستيف جوبز" },
+  { text: "لا يهم كم تسير ببطء طالما لا تتوقف", author: "كونفوشيوس" },
+  { text: "ابدأ من حيث أنت، استخدم ما لديك، افعل ما تستطيع", author: "آرثر آش" },
+  { text: "التعليم هو السلاح الأقوى الذي يمكنك استخدامه لتغيير العالم", author: "نيلسون مانديلا" },
+  { text: "الفشل هو ببساطة فرصة للبدء من جديد بذكاء أكبر", author: "هنري فورد" },
+  { text: "كن أنت التغيير الذي تريد أن تراه في العالم", author: "غاندي" },
+  { text: "المعرفة قوة، والعمل بها حكمة", author: "مثل عربي" },
+  { text: "إذا لم تستطع الطيران فاركض، وإذا لم تستطع الركض فامشِ", author: "مارتن لوثر كينج" },
+  { text: "الإرادة تُحول المستحيل إلى ممكن", author: "حكمة عربية" }
+];
+
+function setDailyQuote() {
+  const dayIndex = new Date().getDate() % quotes.length;
+  const quote = quotes[dayIndex];
+  document.getElementById('quoteText').textContent = '"' + quote.text + '"';
+  document.getElementById('quoteAuthor').textContent = '— ' + quote.author;
+}
+
+// ==================== DASHBOARD UPDATE ====================
+function updateDashboard() {
+  const todayTasks = state.tasks.filter(t => t.completed);
+  document.getElementById('dashTasksDone').textContent = todayTasks.length;
+  document.getElementById('dashFocusTime').textContent = state.pomoMinutes;
+  document.getElementById('streakCount').textContent = state.streak;
+  document.getElementById('dashXP').textContent = state.xp;
+
+  // Habit percentage
+  if (state.habits.length > 0) {
+    const today = new Date().toISOString().split('T')[0];
+    const completed = state.habits.filter(h => h.days[today]).length;
+    const pct = Math.round(completed / state.habits.length * 100);
+    document.getElementById('dashHabits').textContent = pct + '%';
+  }
+
+  // Dashboard tasks list
+  const dashList = document.getElementById('dashTasksList');
+  const activeTasks = state.tasks.filter(t => !t.completed).slice(0, 5);
+  if (activeTasks.length === 0) {
+    dashList.innerHTML = '<div class="empty-state"><i class="fas fa-check-circle" style="color:var(--accent-green)"></i><p>كل المهام مكتملة! 🎉</p></div>';
+  } else {
+    dashList.innerHTML = activeTasks.map(t => `
+      <div class="task-item" style="margin-bottom:8px">
+        <button class="task-check" onclick="toggleTask(${t.id})"><i class="fas fa-check"></i></button>
+        <span class="task-text">${t.text}</span>
+        <span class="task-priority priority-${t.priority}">${t.priority === 'high' ? 'عاجل' : t.priority === 'medium' ? 'متوسط' : 'عادي'}</span>
+      </div>
+    `).join('');
+  }
+
+  // Stats page
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statTotalTasks').textContent = state.totalTasksCompleted;
+  document.getElementById('statTotalFocus').textContent = Math.round(state.totalFocusMinutes / 60 * 10) / 10;
+  document.getElementById('statTotalXP').textContent = state.xp;
+
+  checkBadge('streak7', state.streak >= 7);
+
+  updateXPBar();
+}
+
+// ==================== INIT ====================
+function init() {
+  loadState();
+  setDailyQuote();
+  renderTasks();
+  renderHabits();
+  renderGoals();
+  renderJournal();
+  renderBooks();
+  renderBadges('dashBadges');
+  renderBadges('allBadges');
+  renderWeeklyChart();
+  renderHeatmap();
+  initWaterTracker();
+  showCard();
+  updatePomoDisplay();
+  updateDashboard();
+
+  document.getElementById('pomoTodaySessions').textContent = state.pomoSessions;
+  document.getElementById('pomoTodayMinutes').textContent = state.pomoMinutes;
+  document.getElementById('pomoTotalSessions').textContent = state.pomoTotalSessions;
+
+  // Restore pomo session dots
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById('pomoDot' + i);
+    if (i < (pomoSessionCount % 4)) dot.classList.add('filled');
+  }
+}
+
+init();
+
+// Close modal on outside click
+document.querySelectorAll('.modal-overlay').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+});
+</script>
+</body>
+</html>
